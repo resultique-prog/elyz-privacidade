@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — Elyz Conversas Inteligentes</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --ink-soft: #57534E;
+      --ink-muted: #A8A29E;
+      --accent: #2D5A8E;
+      --accent-light: #EBF2FA;
+      --accent-mid: #C5D9EF;
+      --rule: #E7E5E0;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 60px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(45,90,142,.45) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .header-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .brand-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    header h1 em { font-style: italic; color: var(--accent-mid); }
+    .header-meta { font-size: 13px; color: rgba(255,255,255,.45); letter-spacing: .02em; }
+
+    .wrapper { max-width: 780px; margin: 0 auto; padding: 0 24px 80px; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin: 48px 0 56px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 32px;
+    }
+    @media (max-width: 560px) { .toc ol { grid-template-columns: 1fr; } }
+    .toc li { counter-increment: toc; }
+    .toc a {
+      font-size: 14px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      transition: color .15s;
+    }
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .toc a:hover { color: var(--accent); }
+
+    section { margin-bottom: 52px; }
+
+    .section-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 3vw, 1.65rem);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    p { color: var(--ink-soft); margin-bottom: 14px; font-size: 15.5px; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    ul.policy-list {
+      list-style: none;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul.policy-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    ul.policy-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+
+    .lgpd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 13px;
+    }
+    footer strong { color: rgba(255,255,255,.8); font-weight: 500; }
+
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 48px;
+      padding: 10px 20px;
+      border: 1px solid var(--accent-mid);
+      border-radius: 100px;
+      transition: background .15s, color .15s;
+    }
+    .back-top:hover { background: var(--accent); color: #fff; }
+    .back-top-wrap { text-align: center; }
+  </style>
+</head>
+<body>
+
+<header id="topo">
+  <div class="header-inner">
+    <div class="brand-tag">Elyz Conversas Inteligentes</div>
+    <h1>Política de <em>Privacidade</em></h1>
+    <p class="header-meta">Última atualização: 20 de abril de 2026 &nbsp;·&nbsp; Versão 1.0</p>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <nav class="toc">
+    <div class="toc-title">Sumário</div>
+    <ol>
+      <li><a href="#s1">Introdução</a></li>
+      <li><a href="#s2">Quem Somos</a></li>
+      <li><a href="#s3">Dados Coletados</a></li>
+      <li><a href="#s4">Finalidade do Uso</a></li>
+      <li><a href="#s5">Base Legal (LGPD)</a></li>
+      <li><a href="#s6">Compartilhamento</a></li>
+      <li><a href="#s7">Retenção dos Dados</a></li>
+      <li><a href="#s8">Seus Direitos</a></li>
+      <li><a href="#s9">Segurança</a></li>
+      <li><a href="#s10">Cookies</a></li>
+      <li><a href="#s11">Alterações</a></li>
+      <li><a href="#s12">Contato</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <div class="section-num">01</div>
+    <h2>Introdução</h2>
+    <p>A <strong>Elyz Conversas Inteligentes</strong> ("Elyz", "nós" ou "nosso") respeita a privacidade de seus usuários e está comprometida com a proteção dos dados pessoais coletados por meio dos nossos serviços de atendimento automatizado via WhatsApp.</p>
+    <p>Esta Política de Privacidade explica quais informações coletamos, como as utilizamos e quais são seus direitos como titular dos dados.</p>
+    <div class="callout">Ao interagir com nosso assistente virtual pelo WhatsApp, você concorda com os termos desta política.</div>
+  </section>
+
+  <section id="s2">
+    <div class="section-num">02</div>
+    <h2>Quem Somos</h2>
+    <p>A <strong>Elyz Conversas Inteligentes</strong> é uma empresa especializada em atendimento ao cliente automatizado e soluções de vendas via WhatsApp, utilizando tecnologia de inteligência artificial para oferecer respostas ágeis e personalizadas.</p>
+  </section>
+
+  <section id="s3">
+    <div class="section-num">03</div>
+    <h2>Dados Pessoais Coletados</h2>
+    <p>Durante o uso dos nossos serviços via WhatsApp, coletamos <strong>exclusivamente</strong> os seguintes dados:</p>
+    <ul class="policy-list">
+      <li>Nome completo ou nome de exibição registrado no WhatsApp;</li>
+      <li>Número de telefone conforme registrado na plataforma WhatsApp.</li>
+    </ul>
+    <div class="callout">Não coletamos e-mail, endereço físico, dados financeiros ou qualquer outro dado pessoal além dos listados acima.</div>
+  </section>
+
+  <section id="s4">
+    <div class="section-num">04</div>
+    <h2>Finalidade do Uso dos Dados</h2>
+    <p>Os dados coletados são utilizados exclusivamente para:</p>
+    <ul class="policy-list">
+      <li>Identificar e personalizar o atendimento ao usuário;</li>
+      <li>Prestar suporte e responder dúvidas relacionadas aos nossos produtos e serviços;</li>
+      <li>Realizar contato comercial e apresentar ofertas relacionadas ao seu interesse;</li>
+      <li>Cumprir obrigações legais e regulatórias aplicáveis.</li>
+    </ul>
+  </section>
+
+  <section id="s5">
+    <div class="section-num">05</div>
+    <h2>Base Legal (LGPD)</h2>
+    <div class="lgpd-badge">&#128737; Lei nº 13.709/2018</div>
+    <p>O tratamento dos dados pessoais pela Elyz está fundamentado na <strong>Lei Geral de Proteção de Dados (LGPD)</strong>, com base nas seguintes hipóteses legais:</p>
+    <ul class="policy-list">
+      <li><strong>Consentimento do titular (Art. 7º, I):</strong> ao iniciar uma conversa com nosso assistente, o usuário consente com o uso de seus dados;</li>
+      <li><strong>Legítimo interesse (Art. 7º, IX):</strong> para prestação dos serviços de atendimento e suporte ao cliente.</li>
+    </ul>
+  </section>
+
+  <section id="s6">
+    <div class="section-num">06</div>
+    <h2>Compartilhamento de Dados</h2>
+    <p>A Elyz Conversas Inteligentes <strong>não vende, aluga ou compartilha</strong> seus dados pessoais com terceiros para fins comerciais. Os dados poderão ser compartilhados somente nas seguintes situações:</p>
+    <ul class="policy-list">
+      <li>Com a <strong>Meta Platforms (WhatsApp)</strong>, como plataforma intermediária da comunicação;</li>
+      <li>Com autoridades competentes, quando exigido por lei ou ordem judicial;</li>
+      <li>Com prestadores de serviços tecnológicos essenciais à operação do assistente, sob obrigação de confidencialidade.</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <div class="section-num">07</div>
+    <h2>Retenção dos Dados</h2>
+    <p>Os dados pessoais serão mantidos pelo período necessário para cumprir as finalidades descritas nesta política ou conforme exigido por legislação aplicável. Após esse período, os dados serão excluídos ou anonimizados de forma segura.</p>
+  </section>
+
+  <section id="s8">
+    <div class="section-num">08</div>
+    <h2>Seus Direitos</h2>
+    <p>Em conformidade com a LGPD, você tem direito a:</p>
+    <ul class="policy-list">
+      <li>Confirmar se tratamos seus dados pessoais;</li>
+      <li>Acessar os dados que possuímos sobre você;</li>
+      <li>Solicitar a correção de dados incompletos, inexatos ou desatualizados;</li>
+      <li>Solicitar a exclusão dos seus dados pessoais;</li>
+      <li>Revogar o consentimento a qualquer momento;</li>
+      <li>Opor-se ao tratamento de dados em caso de descumprimento desta política.</li>
+    </ul>
+    <p style="margin-top:16px;">Para exercer seus direitos, entre em contato pelo WhatsApp oficial da empresa.</p>
+  </section>
+
+  <section id="s9">
+    <div class="section-num">09</div>
+    <h2>Segurança das Informações</h2>
+    <p>Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados contra acesso não autorizado, alteração, divulgação ou destruição indevida.</p>
+    <p>As comunicações via WhatsApp são protegidas pela <strong>criptografia de ponta a ponta</strong> nativa da plataforma, garantindo que apenas você e nosso assistente tenham acesso ao conteúdo das mensagens.</p>
+  </section>
+
+  <section id="s10">
+    <div class="section-num">10</div>
+    <h2>Uso de Cookies</h2>
+    <p>O atendimento via WhatsApp <strong>não utiliza cookies</strong>. Caso a Elyz Conversas Inteligentes disponibilize futuramente um site ou plataforma web, uma política específica de cookies será publicada e comunicada aos usuários.</p>
+  </section>
+
+  <section id="s11">
+    <div class="section-num">11</div>
+    <h2>Alterações nesta Política</h2>
+    <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir mudanças nos nossos serviços ou na legislação aplicável. A versão mais recente estará sempre disponível em nossos canais de atendimento.</p>
+    <p>Alterações significativas serão comunicadas diretamente aos usuários sempre que possível.</p>
+  </section>
+
+  <section id="s12">
+    <div class="section-num">12</div>
+    <h2>Contato e Encarregado de Dados (DPO)</h2>
+    <p>Em caso de dúvidas, solicitações ou reclamações relacionadas ao tratamento dos seus dados pessoais, entre em contato:</p>
+    <ul class="policy-list">
+      <li><strong>Empresa:</strong> Elyz Conversas Inteligentes</li>
+      <li><strong>Canal de atendimento:</strong> WhatsApp oficial da empresa</li>
+      <li><strong>Autoridade Nacional de Proteção de Dados (ANPD):</strong> <a href="https://www.gov.br/anpd" target="_blank" style="color:var(--accent);">www.gov.br/anpd</a></li>
+    </ul>
+  </section>
+
+  <div class="back-top-wrap">
+    <a href="#topo" class="back-top">&#8593; Voltar ao topo</a>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Elyz Conversas Inteligentes</strong></p>
+  <p style="margin-top:6px;">Versão vigente desde 20 de abril de 2026 &nbsp;·&nbsp; Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
